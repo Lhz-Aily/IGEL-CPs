@@ -1,52 +1,186 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#2563eb">
-  <title>欢迎访问</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; display: grid; place-items: center;
-      padding: 24px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-      "PingFang SC", "Microsoft YaHei", sans-serif; color: #172033;
-      background: linear-gradient(145deg, #eff6ff, #f8fafc 55%, #eef2ff);
-    }
-    main {
-      width: min(100%, 460px); padding: 36px 28px; text-align: center;
-      background: rgba(255,255,255,.94); border: 1px solid #e5eaf2;
-      border-radius: 24px; box-shadow: 0 18px 55px rgba(31, 53, 91, .10);
-    }
-    .mark {
-      width: 64px; height: 64px; margin: 0 auto 20px; display: grid;
-      place-items: center; border-radius: 20px; color: white;
-      background: #2563eb; font-size: 30px; font-weight: 700;
-    }
-    h1 { margin: 0 0 12px; font-size: 27px; letter-spacing: .02em; }
-    p { margin: 0; color: #64748b; line-height: 1.8; font-size: 15px; }
-    button {
-      margin-top: 26px; padding: 13px 24px; border: 0; border-radius: 12px;
-      color: white; background: #2563eb; font-size: 15px; cursor: pointer;
-    }
-    button:active { transform: scale(.98); }
-    #message { min-height: 28px; margin-top: 18px; color: #2563eb; font-size: 14px; }
-    footer { margin-top: 26px; color: #94a3b8; font-size: 12px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171b2b">
+<title>文物盲盒 · 遗失的时光</title>
+<style>
+:root{
+  --ink:#f7f0df;--muted:#b9b3a5;--gold:#e8bd70;--bg:#171b2b;
+  --panel:#24283a;--line:rgba(232,189,112,.25);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;color:var(--ink);
+  font-family:ui-sans-serif,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 20%,rgba(113,85,66,.34),transparent 42%),
+    radial-gradient(ellipse at 10% 90%,rgba(45,69,77,.28),transparent 35%),
+    var(--bg);
+  overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;
+  background-image:radial-gradient(#e8bd70 0.7px,transparent .7px);
+  background-size:23px 23px;mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+.wrap{width:min(100% - 32px,760px);margin:auto;padding:34px 0 48px;position:relative}
+.topline{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:12px;letter-spacing:.22em}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;letter-spacing:.08em;color:#e9d5ae}
+header{text-align:center;padding:34px 0 8px}
+.eyebrow{font-size:12px;letter-spacing:.35em;color:var(--gold);margin-bottom:12px}
+h1{font-family:Georgia,"Songti SC",serif;font-size:clamp(34px,8vw,54px);font-weight:500;letter-spacing:.12em;margin:0}
+.subtitle{color:var(--muted);font-size:14px;letter-spacing:.12em;margin:13px 0 0}
+.rule{height:1px;width:74px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:24px auto}
+.stage{position:relative;display:grid;place-items:center;min-height:340px;margin:4px auto 4px}
+.halo{position:absolute;width:270px;height:270px;border:1px solid rgba(232,189,112,.13);border-radius:50%;box-shadow:0 0 70px rgba(232,189,112,.09),inset 0 0 60px rgba(232,189,112,.05)}
+.halo:before,.halo:after{content:"";position:absolute;border:1px dashed rgba(232,189,112,.17);border-radius:50%;inset:17px}
+.halo:after{inset:38px}
+.spark{position:absolute;color:var(--gold);opacity:.75;animation:twinkle 2.8s infinite ease-in-out}
+.s1{top:15%;left:20%;font-size:20px}.s2{top:24%;right:18%;animation-delay:.8s}.s3{bottom:19%;left:22%;animation-delay:1.4s}.s4{bottom:22%;right:21%;font-size:19px;animation-delay:.4s}
+.box-button{position:relative;border:0;background:transparent;padding:0;cursor:pointer;touch-action:manipulation;z-index:2;filter:drop-shadow(0 22px 24px rgba(0,0,0,.35));transition:transform .2s}
+.box-button:hover{transform:translateY(-5px)}
+.box-button:focus-visible{outline:2px solid var(--gold);outline-offset:12px;border-radius:20px}
+.gift{width:218px;height:220px;position:relative}
+.lid{position:absolute;z-index:3;top:34px;left:15px;width:188px;height:54px;border-radius:9px 9px 5px 5px;background:linear-gradient(145deg,#d9a65e,#98643e);border:2px solid #f0cb83;box-shadow:inset 0 5px 9px #f5d69a55}
+.lid:before{content:"";position:absolute;left:82px;top:-25px;width:24px;height:27px;border:7px solid #e8bd70;border-radius:18px 18px 5px 5px;transform:rotate(-15deg)}
+.lid:after{content:"";position:absolute;right:82px;top:-25px;width:24px;height:27px;border:7px solid #e8bd70;border-radius:18px 18px 5px 5px;transform:rotate(15deg)}
+.bodybox{position:absolute;left:25px;top:82px;width:168px;height:119px;border-radius:4px 4px 13px 13px;background:linear-gradient(110deg,#8f4938,#b86b49 48%,#713c37);border:2px solid #e2ac68;box-shadow:inset 0 0 0 7px #ffffff0d}
+.bodybox:before{content:"";position:absolute;left:68px;top:0;width:28px;height:100%;background:linear-gradient(90deg,#d7a45c,#f3d28c,#b77b43);box-shadow:0 0 13px #f0c77a55}
+.seal{position:absolute;z-index:4;left:83px;top:112px;width:52px;height:52px;border-radius:50%;background:#e8c17c;border:3px double #815037;color:#754a32;display:grid;place-items:center;font-family:serif;font-size:19px;box-shadow:0 3px 8px #42251e88}
+.box-button.shake{animation:shake .65s ease-in-out}
+.box-button.opening .lid{animation:lidOpen .75s ease forwards}
+.hint{color:#e7c990;font-size:14px;letter-spacing:.12em;margin-top:-2px;text-align:center}
+.hint small{display:block;color:#a9a393;font-size:12px;letter-spacing:.05em;margin-top:8px}
+.stats{display:flex;justify-content:center;gap:10px;margin:25px auto 28px;flex-wrap:wrap}
+.stat{min-width:112px;text-align:center;padding:12px 18px;border:1px solid var(--line);background:#ffffff08;border-radius:13px}
+.stat b{display:block;font-family:Georgia,serif;font-size:23px;color:var(--gold);font-weight:500}
+.stat span{font-size:11px;color:var(--muted);letter-spacing:.12em}
+.section-title{display:flex;align-items:center;gap:12px;color:#e8d7b7;font-size:13px;letter-spacing:.18em;margin:20px 0 13px}
+.section-title:after{content:"";height:1px;flex:1;background:var(--line)}
+.collection{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.slot{min-height:104px;border:1px solid #ffffff12;border-radius:12px;background:#ffffff06;display:grid;place-items:center;padding:10px 4px;text-align:center}
+.slot .emoji{font-size:27px;filter:grayscale(1);opacity:.45}
+.slot.found{border-color:var(--line);background:linear-gradient(145deg,#ffffff0d,#e8bd7008)}
+.slot.found .emoji{filter:none;opacity:1}
+.slot strong{font-size:11px;font-weight:500;margin-top:5px}
+.slot small{font-size:10px;color:var(--muted);margin-top:3px}
+.footer{text-align:center;color:#827f78;font-size:11px;margin-top:25px;letter-spacing:.08em}
+.modal{position:fixed;inset:0;z-index:10;background:rgba(8,10,18,.78);backdrop-filter:blur(8px);display:none;place-items:center;padding:20px}
+.modal.show{display:grid;animation:fade .25s ease}
+.card{width:min(100%,370px);border:1px solid rgba(232,189,112,.55);border-radius:22px;background:linear-gradient(155deg,#303044,#1e2232 70%);padding:25px;text-align:center;box-shadow:0 24px 80px #0009;position:relative}
+.close{position:absolute;right:14px;top:12px;border:0;background:#ffffff12;color:#eee;border-radius:50%;width:32px;height:32px;font-size:20px;cursor:pointer}
+.relic-icon{height:142px;display:grid;place-items:center;font-size:78px;margin:8px auto 4px;filter:drop-shadow(0 8px 18px #e8bd7033);animation:pop .55s cubic-bezier(.2,.8,.2,1)}
+.rarity{display:inline-block;padding:5px 13px;border:1px solid var(--gold);border-radius:99px;color:var(--gold);font-size:11px;letter-spacing:.16em}
+.card h2{font-family:Georgia,"Songti SC",serif;font-size:25px;font-weight:500;margin:14px 0 8px}
+.card p{font-size:13px;color:#c5c0b5;line-height:1.8;margin:0 auto;max-width:280px}
+.card .note{font-size:11px;color:#8f8b83;margin-top:13px}
+.again{margin-top:20px;width:100%;border:0;border-radius:12px;padding:13px;background:linear-gradient(100deg,#e7c17d,#c18b50);color:#332419;font-size:14px;font-weight:700;cursor:pointer}
+@keyframes shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-7deg) translateX(-5px)}30%{transform:rotate(7deg) translateX(5px)}45%{transform:rotate(-6deg)}60%{transform:rotate(5deg)}75%{transform:rotate(-2deg)}}
+@keyframes lidOpen{0%{transform:translateY(0) rotate(0)}55%{transform:translateY(-48px) rotate(-12deg)}100%{transform:translateY(-42px) rotate(-15deg)}}
+@keyframes pop{from{transform:scale(.35) rotate(-18deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(max-width:420px){.wrap{width:min(100% - 24px,760px);padding-top:24px}.stage{min-height:310px}.collection{gap:7px}.slot{min-height:96px}.gift{transform:scale(.92)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-  <main>
-    <div class="mark" aria-hidden="true">✓</div>
-    <h1>欢迎访问</h1>
-    <p>这是一个简单的网页体验页面。<br>你已经成功打开网页，可以开始体验了。</p>
-    <button type="button" id="hello">点击体验</button>
-    <div id="message" role="status" aria-live="polite"></div>
-    <footer>页面已成功加载 · H5 网页</footer>
-  </main>
-  <script>
-    document.getElementById('hello').addEventListener('click', function () {
-      document.getElementById('message').textContent = '恭喜！页面交互功能运行正常。';
-    });
-  </script>
+<div class="wrap">
+  <div class="topline"><span>THE LOST TREASURES</span><span class="pill">文博探索 · NO.001</span></div>
+  <header>
+    <div class="eyebrow">一盒一段历史 · 一片一份惊喜</div>
+    <h1>遗失的时光</h1>
+    <p class="subtitle">文物碎片盲盒 · 开启你的考古收藏</p>
+    <div class="rule"></div>
+  </header>
+
+  <section class="stage" aria-label="文物盲盒">
+    <div class="halo"></div>
+    <span class="spark s1">✦</span><span class="spark s2">✧</span>
+    <span class="spark s3">✧</span><span class="spark s4">✦</span>
+    <button class="box-button" id="boxButton" aria-label="点击开启文物盲盒">
+      <div class="gift">
+        <div class="lid"></div><div class="bodybox"></div><div class="seal">藏</div>
+      </div>
+    </button>
+  </section>
+  <div class="hint">点击宝盒，发现一片失落的文明<small>每次开启，随机获得一件文物碎片</small></div>
+
+  <div class="stats">
+    <div class="stat"><b id="count">0</b><span>已发现碎片</span></div>
+    <div class="stat"><b id="types">0/8</b><span>图鉴收集</span></div>
+  </div>
+
+  <div class="section-title">你的文物图鉴 <span style="font-size:10px;color:#9d927e;letter-spacing:0">TREASURE INDEX</span></div>
+  <div class="collection" id="collection"></div>
+  <div class="footer">每一片碎片，都是历史留下的回声 · 点击宝盒继续探索</div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="relicName">
+  <div class="card">
+    <button class="close" id="close" aria-label="关闭">×</button>
+    <div class="eyebrow">NEW DISCOVERY · 新的发现</div>
+    <div class="relic-icon" id="relicIcon">🏺</div>
+    <span class="rarity" id="rarity">稀有</span>
+    <h2 id="relicName">青铜器残片</h2>
+    <p id="relicDesc"></p>
+    <div class="note" id="relicNote"></div>
+    <button class="again" id="again">再开一盒</button>
+  </div>
+</div>
+
+<script>
+const relics = [
+ {id:"bronze",icon:"🏺",name:"青铜纹饰残片",rarity:"普通发现",desc:"绿锈之下，隐约可见古老的雷纹。它曾属于一件礼器，见证着庄重的仪式。",note:"灵感来源：商周青铜器 · 纹饰残片"},
+ {id:"porcelain",icon:"🏺",name:"青花瓷片",rarity:"稀有发现",desc:"白釉如月，青花似远山。几笔缠枝纹，留下了窑火与匠心的痕迹。",note:"灵感来源：元明青花瓷"},
+ {id:"jade",icon:"🟢",name:"古玉碎片",rarity:"珍贵发现",desc:"温润的玉色穿过漫长岁月。它可能曾是佩饰的一部分，贴近古人的衣襟。",note:"灵感来源：古代玉器"},
+ {id:"pottery",icon:"🏺",name:"彩陶纹片",rarity:"普通发现",desc:"赭红与黑彩交织成旋涡纹样，仿佛仍能看见先民生活中的节奏与想象。",note:"灵感来源：新石器时代彩陶"},
+ {id:"coin",icon:"🪙",name:"古钱币残片",rarity:"普通发现",desc:"方孔与铸痕诉说着流通的故事。它曾在市集、旅途与无数人的掌心间辗转。",note:"灵感来源：中国古代钱币"},
+ {id:"mural",icon:"🎨",name:"壁画彩绘残片",rarity:"珍贵发现",desc:"褪色的矿物颜料仍保留着一抹朱红。墙上的故事虽已残缺，想象却可以续写。",note:"灵感来源：古代墓室与石窟壁画"},
+ {id:"seal",icon:"🔴",name:"印章残角",rarity:"稀有发现",desc:"边角处留有刻痕，像一段尚未辨认的姓名。方寸之间，也曾承载身份与信诺。",note:"灵感来源：古代印章"},
+ {id:"armor",icon:"🛡️",name:"鎏金甲片",rarity:"传世发现",desc:"金色痕迹在暗处闪烁。它或许曾装饰器物，也可能属于一段不凡的历史。",note:"灵感来源：古代金属工艺"}
+];
+const found = new Set();
+let total = 0;
+const boxButton = document.getElementById("boxButton");
+const modal = document.getElementById("modal");
+const collection = document.getElementById("collection");
+
+function renderCollection(){
+  collection.innerHTML = relics.map(r => `
+    <div class="slot ${found.has(r.id)?"found":""}">
+      <div class="emoji">${found.has(r.id)?r.icon:"？"}</div>
+      <strong>${found.has(r.id)?r.name:"未发现"}</strong>
+      <small>${found.has(r.id)?"已收入图鉴":"等待探索"}</small>
+    </div>`).join("");
+  document.getElementById("count").textContent = total;
+  document.getElementById("types").textContent = `${found.size}/8`;
+}
+function openBox(){
+  if(boxButton.classList.contains("shake") || modal.classList.contains("show")) return;
+  boxButton.classList.add("shake");
+  setTimeout(()=>{
+    boxButton.classList.remove("shake");
+    const item = relics[Math.floor(Math.random()*relics.length)];
+    const isNew = !found.has(item.id);
+    found.add(item.id); total++;
+    document.getElementById("relicIcon").textContent=item.icon;
+    document.getElementById("relicName").textContent=item.name;
+    document.getElementById("rarity").textContent=item.rarity;
+    document.getElementById("relicDesc").textContent=item.desc;
+    document.getElementById("relicNote").textContent=isNew?"✦ 首次发现 · 已加入你的文物图鉴":"再次发现 · 继续探索，集齐完整图鉴";
+    renderCollection();
+    modal.classList.add("show");
+  },650);
+}
+boxButton.addEventListener("click",openBox);
+document.getElementById("close").addEventListener("click",()=>modal.classList.remove("show"));
+document.getElementById("again").addEventListener("click",()=>{modal.classList.remove("show");setTimeout(openBox,180)});
+modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remove("show")});
+renderCollection();
+</script>
 </body>
 </html>
