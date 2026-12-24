@@ -1,28 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<script>
-  const params = new URLSearchParams(window.location.search);
-
-  if (params.get("v") !== "2") {
-    document.documentElement.classList.add("access-denied");
-  }
-</script>
-
-<style>
-  html.access-denied body > * {
-    display: none !important;
-  }
-
-  html.access-denied body::before {
-    content: "页面暂不可访问，请扫描最新版二维码。";
-    display: block;
-    text-align: center;
-    padding: 100px 20px;
-    color: #333;
-    font-size: 18px;
-  }
-</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171b2b">
